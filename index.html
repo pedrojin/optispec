@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17365d">
+  <meta name="description" content="렌즈 마크 검색 및 가격 비교 프로그램 바로가기">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/lens-mascot.png">
+  <link rel="apple-touch-icon" href="./assets/lens-mascot.png">
+  <title>렌즈 마크 검색 및 가격 비교</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./config.js"></script>
+</head>
+<body>
+  <main class="card">
+    <img class="mascot" src="./assets/lens-mascot.png" alt="안경사 캐릭터">
+    <p class="eyebrow">OPTICAL LENS ASSISTANT</p>
+    <h1>렌즈 마크 검색<br>및 가격 비교</h1>
+    <p class="desc">렌즈 각인 마크와 제품 정보를 빠르게 확인하세요.</p>
+    <a class="launch" id="launch" href="#">프로그램 실행하기</a>
+    <button class="install" id="install" hidden>홈 화면에 바로가기 설치</button>
+    <p class="hint" id="hint">프로그램 주소를 config.js에 입력한 뒤 사용하세요.</p>
+  </main>
+  <script>
+    const url = window.APP_CONFIG?.appUrl || "";
+    const launch = document.getElementById("launch");
+    const hint = document.getElementById("hint");
+    if (url && !url.includes("YOUR-DOMAIN")) {
+      launch.href = url;
+      hint.textContent = "실행 버튼을 누르면 등록된 프로그램이 열립니다.";
+    } else {
+      launch.addEventListener("click", e => {
+        e.preventDefault();
+        alert("config.js 파일에서 appUrl을 실제 배포 주소로 변경해 주세요.");
+      });
+    }
+    let installPrompt;
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      installPrompt = e;
+      document.getElementById("install").hidden = false;
+    });
+    document.getElementById("install").addEventListener("click", async () => {
+      if (!installPrompt) return;
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+      installPrompt = null;
+      document.getElementById("install").hidden = true;
+    });
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js"));
+    }
+  </script>
+</body>
+</html>

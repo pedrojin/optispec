@@ -1,0 +1,13 @@
+{
+  "name": "렌즈 마크 검색 및 가격 비교",
+  "short_name": "렌즈 마크 검색",
+  "description": "렌즈 각인 마크 검색 및 가격 비교 바로가기",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#17365d",
+  "icons": [
+    { "src": "./assets/lens-mascot.png", "sizes": "any", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
